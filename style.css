@@ -1,0 +1,153 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(
+    135deg,
+    #ff5f8f,
+    #ff8fab,
+    #ffb3c6,
+    #ffc8dd);
+    overflow-x:hidden;
+    color:white;
+    text-align:center;
+}
+
+.hero{
+    padding:50px 20px;
+}
+
+.hero h1{
+    font-size:3rem;
+    margin-bottom:15px;
+    animation:glow 2s infinite alternate;
+}
+
+.subtitle{
+    font-size:1.2rem;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px white;
+    }
+    to{
+        text-shadow:0 0 30px white;
+    }
+}
+
+.gallery{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:25px;
+    padding:20px;
+}
+
+.photo-card{
+    width:280px;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 0 25px rgba(255,255,255,.6);
+    animation:float 4s ease infinite;
+}
+
+.photo-card img{
+    width:100%;
+    height:380px;
+    object-fit:cover;
+}
+
+@keyframes float{
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+.message-box{
+    margin-top:20px;
+}
+
+.envelope-container{
+    margin-top:30px;
+}
+
+.envelope{
+    font-size:110px;
+    cursor:pointer;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    50%{
+        transform:translateY(-12px);
+    }
+}
+
+.letter-card{
+    display:none;
+    max-width:750px;
+    margin:30px auto;
+    padding:25px;
+    animation:openCard 1s ease;
+}
+
+.letter-content{
+    background:white;
+    color:#444;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+    line-height:1.8;
+}
+
+@keyframes openCard{
+    from{
+        opacity:0;
+        transform:translateY(100px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.footer{
+    margin:40px 0;
+}
+
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:20px;
+    animation:rise linear forwards;
+    pointer-events:none;
+}
+
+@keyframes rise{
+    to{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+}
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2rem;
+}
+
+.photo-card{
+    width:90%;
+}
+
+.photo-card img{
+    height:auto;
+}
+}
